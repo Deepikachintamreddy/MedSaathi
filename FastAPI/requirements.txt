@@ -1,0 +1,98 @@
+# ============================================================
+# MedSaathi - AI Health Translator for Bharat
+# Backend Requirements
+# ============================================================
+# NOTE: Traditional OCR (Tesseract/EasyOCR) REMOVED
+# Images are processed via Vision LLM (GPT-4o/Gemini/Claude)
+# See: llm.py -> PP_Utils.image_to_text()
+# ============================================================
+
+# -----------------------------------------------------------
+# WEB FRAMEWORK & API
+# -----------------------------------------------------------
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+streamlit==1.46.1    #if we are going to use Fastapi then no need any streamlit version
+
+# -----------------------------------------------------------
+# PDF & DOCUMENT TEXT EXTRACTION (Direct - No OCR)
+# Used by file_utils.py for text-based documents
+# -----------------------------------------------------------
+pypdf==5.8.0              # PDF text extraction (digital PDFs)
+PyMuPDF                   # PDF manipulation, image extraction, text extraction
+pypandoc                  # DOCX to markdown/PDF conversion
+python-docx               # DOCX manipulation and preprocessing
+docx2txt                  # Simple DOCX text extraction
+
+# -----------------------------------------------------------
+# IMAGE PROCESSING (for Vision LLM input)
+# Images are processed by Vision LLM, NOT traditional OCR
+# -----------------------------------------------------------
+pillow                    # Image manipulation for Vision LLM input
+
+# -----------------------------------------------------------
+# AUDIO/VIDEO PROCESSING
+# Used by AudioToTextConverter in file_utils.py
+# -----------------------------------------------------------
+pydub                     # Audio chunking
+moviepy                   # Video audio extraction
+SpeechRecognition         # Google Speech-to-Text
+
+# -----------------------------------------------------------
+# DATA & SPREADSHEETS
+# -----------------------------------------------------------
+pandas
+openpyxl                  # Excel read/write
+xlsxwriter                # Excel writing
+
+# -----------------------------------------------------------
+# NLP & NER
+# -----------------------------------------------------------
+spacy                     # Medical entity extraction
+transformers              # BERT classifier (from hackathon PDF)
+
+# -----------------------------------------------------------
+# LLM & RAG (Multi-Provider Support)
+# Vision LLM handles image-to-text (replaces traditional OCR)
+# -----------------------------------------------------------
+
+chromadb                  # Vector store
+sentence-transformers     # Embeddings
+
+# -----------------------------------------------------------
+# TRANSLATION & VOICE OUTPUT
+# -----------------------------------------------------------
+gTTS                      # Text-to-speech (Telugu/Hindi/Bengali/English)
+pyttsx3                   # Offline TTS
+googletrans==4.0.0rc1     # Translation
+
+# -----------------------------------------------------------
+# WHATSAPP INTEGRATION
+# -----------------------------------------------------------
+twilio                    # Twilio WhatsApp API
+
+# -----------------------------------------------------------
+# TEXT ANALYSIS
+# -----------------------------------------------------------
+textstat                  # Readability scoring
+
+# -----------------------------------------------------------
+# WEB SCRAPING (RAG Knowledge Base Ingestion)
+# -----------------------------------------------------------
+bs4                       # Parse MedlinePlus, NHS content
+requests
+lxml
+
+# -----------------------------------------------------------
+# DATABASE
+# -----------------------------------------------------------
+SQLAlchemy   #better to go with one normal SQL lite file
+
+# -----------------------------------------------------------
+# UTILITIES
+# -----------------------------------------------------------
+python-dotenv
+numpy
+

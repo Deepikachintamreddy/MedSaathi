@@ -1,0 +1,59 @@
+# --- Secrets / environment ---
+.env
+.env.*
+.env.local
+.env.*.local
+
+# --- Virtual environments ---
+med/
+.venv/
+venv/
+env/
+ENV/
+
+# --- Python bytecode / caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# --- Build / packaging ---
+build/
+dist/
+*.egg-info/
+*.egg
+wheels/
+
+# --- Logs ---
+*.log
+logs/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*~
+*.swp
+*.swo
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Local tunnels / tooling (optional) ---
+ngrok.yml
+ngrok-config.yml
+
+# --- FastAPI / Uvicorn ---
+.uvicorn_reload
+.uvicorn.sock
+
+# --- Project runtime files (optional) ---
+# If you generate uploads/audio at runtime and don't want them in git,
+# uncomment the following lines.
+# FastAPI/static/uploads/
+# FastAPI/static/audio/
